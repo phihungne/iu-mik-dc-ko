@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vô coi nè hương</title>
+
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body{
+        width:100vw; height:100vh;
+        background:#ffe6f2;
+        display:flex; justify-content:center; align-items:center;
+        font-family: Arial;
+        overflow:hidden;
+        padding:20px;
+    }
+
+    .text-box {
+        max-width: 600px;
+        background: #ffffffaa;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        font-size: 22px;
+        color:#ff4d6d;
+        box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        display:none;
+    }
+
+    button{
+        padding: 15px 25px;
+        font-size: 20px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        font-weight:bold;
+        margin-top:15px;
+    }
+
+    .start { background:#ff8fb1; color:white; }
+    .next { background:#ff5fa2; color:white; }
+    .yes { background:#ff5fa2; color:white; }
+    .no { background:#ffd1dc; color:#ff4d6d; }
+
+    .yes:hover, .no:hover, .start:hover, .next:hover { transform:scale(1.1); }
+
+    /* Popup */
+    #popup {
+        position: fixed;
+        top:50%; left:50%;
+        transform: translate(-50%,-50%);
+        width: 85%; max-width: 400px;
+        background:#fff;
+        padding:25px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 15px 30px rgba(0,0,0,0.25);
+        display:none;
+        animation: pop 0.35s ease-out;
+    }
+
+    @keyframes pop {
+        0% { transform: translate(-50%, -50%) scale(0.6); opacity:0;}
+        100% { transform: translate(-50%, -50%) scale(1); opacity:1;}
+    }
+
+    /* Trái tim rơi */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 40px;
+        color: #ff3366;
+        animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh); opacity:0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Bước 1: Nút bắt đầu -->
+<button class="start" id="startBtn">Bấm vô đi Hương, có bất ngờ nè!</button>
+
+<!-- Bước 2: Lời tỏ tình -->
+<div class="text-box" id="loveText">
+    Hương à…<br><br>
+    Tớ biết nói ra điều này có hơi bất ngờ, nhưng thật lòng tớ đã thích cậu từ lâu rồi.<br>
+    Mỗi lần nói chuyện với cậu, mỗi khi thấy nụ cười của cậu, tớ lại thấy tim mình vui hơn một chút.<br><br>
+    Tớ không dám nói trực tiếp vì sợ cậu ngại… nhưng hôm nay tớ muốn nói thật:<br><br>
+    Tớ thích cậu — thích rất nhiều.<br><br>
+    Cậu cho tớ một cơ hội để được quan tâm và làm cậu vui mỗi ngày được không? ❤️<br><br>
+    <button class="next" onclick="showPopup()">Tiếp tục ➜</button>
+</div>
+
+<!-- Bước 4: Popup cute -->
+<div id="popup">
+    <h2 style="color:#ff4d6d; margin-bottom:10px;">Hương ơi… 💗</h2>
+    <p style="font-size:18px; margin-bottom:20px;">
+        Cậu có đồng ý làm người yêu tớ không? 🥺👉👈
+    </p>
+
+    <button class="yes" onclick="heartRain()">Đồng ý 💖</button>
+    <button class="no" onclick="alert('Huhu 😭 tiếc quá ò nhưng bọn mình vẫn là bn nha …')">Không 💔</button>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const loveText = document.getElementById("loveText");
+
+startBtn.onclick = function() {
+    startBtn.style.display = "none";
+    loveText.style.display = "block";
+};
+
+function showPopup(){
+    document.getElementById("popup").style.display = "block";
+}
+
+function heartRain(){
+    for(let i=0;i<20;i++){
+        let h=document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(2+Math.random()*2)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+    }
+    alert("Yes! ❤️ Cảm ơn cậu đã đồng ý!");
+}
+</script>
+
+</body>
+</html>
